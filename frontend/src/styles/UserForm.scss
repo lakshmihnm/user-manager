@@ -1,0 +1,159 @@
+@use 'variables' as *;
+
+.user-form-section {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $text-muted;
+  margin-bottom: 1rem;
+}
+
+.user-form-card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-xl;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color $transition;
+
+  &:focus-within {
+    border-color: rgba($accent, 0.4);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($accent, 0.5), transparent);
+  }
+
+  @media (max-width: 600px) {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: $text-secondary;
+    letter-spacing: 0.03em;
+  }
+
+  input, select {
+    background: $bg-input;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    padding: 0.7rem 1rem;
+    color: $text-primary;
+    font-family: $font-body;
+    font-size: 0.9rem;
+    transition: border-color $transition, box-shadow $transition;
+    outline: none;
+    appearance: none;
+
+    &::placeholder { color: $text-muted; }
+
+    &:focus {
+      border-color: $border-focus;
+      box-shadow: 0 0 0 3px $accent-glow;
+    }
+
+    &.error { border-color: $danger; }
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238892b0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+
+    option { background: $bg-card; }
+  }
+
+  .field-error {
+    font-size: 0.75rem;
+    color: $danger;
+  }
+}
+
+.form-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-create {
+  background: $accent;
+  color: #fff;
+  border: none;
+  border-radius: $radius-md;
+  padding: 0.75rem 2rem;
+  font-family: $font-body;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background $transition, transform $transition, box-shadow $transition;
+  position: relative;
+  overflow: hidden;
+
+  &:hover:not(:disabled) {
+    background: $accent-light;
+    box-shadow: 0 4px 20px rgba($accent, 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) { transform: translateY(0); }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.form-feedback {
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
+  border-radius: $radius-sm;
+  font-weight: 500;
+
+  &.success {
+    color: $success;
+    background: rgba($success, 0.1);
+    border: 1px solid rgba($success, 0.2);
+  }
+
+  &.error {
+    color: $danger;
+    background: rgba($danger, 0.1);
+    border: 1px solid rgba($danger, 0.2);
+  }
+}
